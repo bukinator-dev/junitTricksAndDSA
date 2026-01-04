@@ -62,6 +62,7 @@ public class UserServiceTest {
         assertNotNull(user.getId(), "User id is missing");
         Mockito.verify(usersRepository)
                 .save(any(User.class));
+        //That statement asks Mockito to assert the mock usersRepository had its save(User) method called with any User argument. If save wasn't called (default: once), the test fails.
     }
 
     @DisplayName("Empty first name causes correct exception")
@@ -87,7 +88,6 @@ public class UserServiceTest {
         // Arrange
         String lastName = "";
         String expectedExceptionMessage = "User's last name is empty";
-
         // Act & Assert
         IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class, ()-> {
             userService.createUser(firstName, lastName, email, password, repeatPassword);

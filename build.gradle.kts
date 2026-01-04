@@ -4,6 +4,8 @@ plugins {
     id("java")
     id("com.google.protobuf") version "0.9.2"
     id("application")
+    id("jacoco")
+    id("com.adarshr.test-logger") version "4.0.0"
 }
 
 application {
@@ -49,4 +51,24 @@ protobuf {
 }
 tasks.test {
     useJUnitPlatform()
+    finalizedBy(tasks.jacocoTestReport)
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+        csv.required.set(false)
+    }
+}
+
+tasks.jacocoTestCoverageVerification {
+    violationRules {
+        rule {
+            limit {
+                minimum = "0.0".toBigDecimal()
+            }
+        }
+    }
 }

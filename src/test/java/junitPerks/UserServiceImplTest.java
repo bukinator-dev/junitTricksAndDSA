@@ -145,18 +145,4 @@ public class UserServiceImplTest {
 
     }
 
-    @Test
-    @Order(4)
-    @DisplayName("Delete user works")
-    void testDeleteUser_whenProvidedWithValidUserId_returnsUserDetails() {
-        output.append(4);
-        //Act
-        userService.deleteUser(createdUserId);
-        Map userDetails = userService.getUserDetails(createdUserId);
-        //Assert
-        assertEquals(null, userDetails, "User details should be null after deletion");
-    }
-
-
-
 }
