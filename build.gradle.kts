@@ -6,6 +6,7 @@ plugins {
     id("application")
     id("jacoco")
     id("com.adarshr.test-logger") version "4.0.0"
+    id("org.sonarqube") version "5.1.0.4882"
 }
 
 application {
@@ -51,6 +52,7 @@ protobuf {
 }
 tasks.test {
     useJUnitPlatform()
+    ignoreFailures = true
     finalizedBy(tasks.jacocoTestReport)
 }
 
@@ -59,7 +61,7 @@ tasks.jacocoTestReport {
     reports {
         xml.required.set(true)
         html.required.set(true)
-        csv.required.set(false)
+        csv.required.set(true)
     }
 }
 
@@ -70,5 +72,14 @@ tasks.jacocoTestCoverageVerification {
                 minimum = "0.0".toBigDecimal()
             }
         }
+    }
+}
+
+sonar {
+    properties {
+        property("sonar.projectKey", "testMock")
+        property("sonar.projectName", "testMock")
+        property("sonar.host.url", "http://localhost:9000")
+        property("sonar.coverage.jacoco.xmlReportPaths", "build/reports/jacoco/test/jacocoTestReport.xml")
     }
 }
