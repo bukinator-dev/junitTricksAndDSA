@@ -5,6 +5,7 @@ import forJunitInTesting.data.UsersRepository;
 import forJunitInTesting.data.UsersRepositoryImpl;
 import forJunitInTesting.io.UsersDatabase;
 import forJunitInTesting.io.UsersDatabaseMapImpl;
+import forJunitInTesting.model.User;
 import forJunitInTesting.model.UserRecord;
 import forJunitInTesting.service.EmailVerificationService;
 import forJunitInTesting.service.UserService;
@@ -50,8 +51,8 @@ public class UserServiceImplTest {
 
     StringBuilder output = new StringBuilder();
     UsersDatabase userDatabase;
-    UserService userService;
     String createdUserId;
+    UserServiceImpl userService;
 
 
     @AfterEach
@@ -106,7 +107,8 @@ public class UserServiceImplTest {
         user.put("firstName", "John");
         user.put("lastName", "Doe");
         //Act
-        createdUserId = userService.createUser(user);
+        User userForcreatedUserId = userService.createUser(user.get("firstName"), user.get("lastName"),"emailDemo","pswd", "pswd");
+        createdUserId = userForcreatedUserId.getId();
         log.info(createdUserId);
 
         //Assert

@@ -22,4 +22,9 @@ public class UsersRepositoryImpl implements UsersRepository {
 
         return returnValue;
     }
+
+    @Override
+    public User findById(String id) {
+        return users.get(id);
+    }
 }
