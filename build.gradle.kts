@@ -19,6 +19,10 @@ version = "1.0-SNAPSHOT"
 repositories {
     mavenCentral()
 }
+testlogger {
+    theme = com.adarshr.gradle.testlogger.theme.ThemeType.PLAIN
+    showStandardStreams = true   // чтобы был виден твой System.out.println
+}
 
 dependencies {
 
