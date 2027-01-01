@@ -1,4 +1,4 @@
-package leetCodeSolutionsTests;
+package leetCodeSolutionsTests.SlidingWindow;
 
 import org.junit.jupiter.api.Test;
 
@@ -32,6 +32,31 @@ public class LongestSubstringTest {
         }
         return length;
     }
+
+    //lognest substring wihtout diplicate
+    static int getLongestUnique(String str){
+        boolean[] isPresent = new boolean[128];
+        int left=0;
+        int longestUnique = 0;
+        for(int right=0; right< str.length(); right++){
+            char currentChar = str.charAt(right);
+            if(!isPresent[currentChar]){
+                longestUnique = Math.max(longestUnique, right - left+1);
+            } else {
+                left = right;
+            }
+            isPresent[currentChar] = true;
+        }
+
+        return longestUnique;
+    }
+    //"abcaqwerty"
+
+    @Test
+    void check(){
+        System.out.println(getLongestUnique("abcaqwerty"));
+    }
+
 }
 
 

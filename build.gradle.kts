@@ -82,7 +82,7 @@ tasks.jacocoTestCoverageVerification {
 sonar {
     properties {
         property("sonar.projectKey", "testMock")
-        property("sonar.projectName", "testMock")
+        property("sonar.projectName", "DSA")
         property("sonar.host.url", "http://localhost:9000")
         property("sonar.coverage.jacoco.xmlReportPaths", "build/reports/jacoco/test/jacocoTestReport.xml")
     }
