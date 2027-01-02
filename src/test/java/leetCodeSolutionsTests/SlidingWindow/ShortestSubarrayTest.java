@@ -17,15 +17,46 @@ import org.junit.jupiter.api.Test;
  * target = 11, nums = [1,1,1,1,1,1,1,1] → 0
  */
 public class ShortestSubarrayTest {
-    static int[] getShortest(){
-
-        return new int[]{};
+    static int getShortest(int[] nums, int target){ //using sliding window
+        int minLength=Integer.MAX_VALUE;
+        int left=0;
+        int right =0;
+        int currentSum=0;
+        while(right< nums.length){
+            currentSum += nums[right];
+            while(currentSum >= target){
+                int len = right - left + 1;
+                minLength = Math.min(minLength, len);
+                currentSum -= nums[left];
+                left++;
+            }
+            right++;
+        }
+        return minLength;
     }
 
+    static int getMinLengthO2(int[] nums, int target){
+        int minLen=Integer.MAX_VALUE;
+        int currentsum=0;
+
+        for(int left=0; left< nums.length; left++){
+            currentsum =0;
+            for(int right=left; right< nums.length; right++){
+                currentsum += nums[right];
+                if(currentsum >= target){
+                    minLen = Math.min(right-left+1,minLen);
+                }
+            }
+        }
+        return minLen;
+    }
 
     @Test
     void checkSolution(){
-
+        //this is sliding window without returning back to left pointer.
+        System.out.println(getShortest(new int[]{2, 3, 1, 2, 4, 3}, 7));
+        //this is o2 solution with two pointer approach
+        System.out.println(getMinLengthO2(new int[]{2, 3, 1, 2, 4, 3}, 7));
     }
 }
 
